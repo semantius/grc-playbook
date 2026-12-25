@@ -64,10 +64,10 @@ against the user's instance.
 
 **On request:**
 
-These features are not part of the setup or the questionnaire. Do not offer
-them or ask about them. When the user asks for one, in the initial request
-or later, build it with these entities as the starting point. Reuse the ones
-the module already has.
+These features are not part of the setup or the questionnaire. Step 3 tells
+the user that they exist. Show the whole list when the user wants to see it.
+When the user asks for one, in the initial request or later, build it with
+these entities as the starting point. Reuse the ones the module already has.
 
 - Automated control monitoring. Entities: Monitoring Test, Monitoring Test
   Result, Control.
@@ -208,17 +208,21 @@ up front.
 3. **Questionnaire or common setup.** The features above decide the
    scope: every entity is in at least one of them. Fields, lifecycle
    states, who takes each step and the instance comparison are
-   left to the companion skill. Do not present entities,
-   relationships, states, cardinalities or roles before this step.
-   The companion skill shows the decided entity list once, before
-   anything is created.
+   left to the companion skill. Start with the features. The
+   companion skill shows the full entity list after this step,
+   before anything is created. If the user asks for details
+   earlier, show them.
 
    First read the initial request against the features above. A feature the
    request already asks for or rules out is taken as answered and is not
    asked again.
 
    Then ask upfront: "We recommend a short questionnaire first, so the setup
-   fits your company. Or we can implement the common setup now."
+   fits your company. Or we can implement the common setup now." In the same
+   message, tell the user what else is possible: "On request we can also add
+   User access reviews, Vendor questionnaires, Business continuity plans,
+   Corrective action plans, Risk library and 32 more. Just ask if you want
+   to see the full list." This is information, not a question.
 
    If the user chooses the common setup, or gives no preference, include the
    core features and the common features (Vendor register, Audits, Policy
