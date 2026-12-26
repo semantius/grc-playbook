@@ -20,7 +20,7 @@ import { spawnSync } from "node:child_process";
 
 const MODULE_NAME = "Governance, Risk, and Compliance";
 const MODULE_SLUG = "grc";
-const KEY_ENTITIES: string[] = ["Framework","Requirement","Control","Control Requirement Mapping","Policy","Risk","Department","Risk Control Mapping","Evidence","Control Evidence Mapping","Policy Version","Issue","Policy Acknowledgment","Employee","Vendor Risk Assessment","Vendor","Audit","Policy Control Mapping","Risk Treatment Plan","Vendor Document","Risk Assessment","Asset","Asset Risk Mapping","Monitoring Check","Monitoring Check Result","Control Test","Training Completion","Training Course","Compliance Assessment","Requirement Assessment","Evidence Request","Incident"];
+const KEY_ENTITIES: string[] = ["Framework","Framework Requirement","Control","Control Requirement Mapping","Department","Risk","Risk Control Mapping","Policy","Compliance Issue","Evidence","Control Evidence Mapping","Vendor Risk Assessment","Vendor","Audit","Policy Acknowledgment","Employee","Control Test","Risk Treatment","Risk Assessment","Compliance Incident","IT Asset","Asset Risk Mapping","Policy Version","Policy Exception","Compliance Assessment","Requirement Assessment","Questionnaire Template","Vendor Questionnaire","Questionnaire Question","Vendor Questionnaire Answer","Corrective Action","Evidence Request","Access Review","Access Review Item","Business Continuity Plan","Business Process"];
 
 type Module = { id: number; module_name: string; module_slug: string };
 type Entity = {

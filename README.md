@@ -2,7 +2,7 @@
 
 Free Governance, Risk, and Compliance (GRC) playbook skill: give it to Meta
 Muse, Grok Bot or Claude Code and your agent builds it for you: Framework,
-Requirement, Control, Control Requirement Mapping, and more.
+Framework Requirement, Control, Control Requirement Mapping, and more.
 
 Run risk, compliance, policy, and audit on one connected register so nothing
 falls through the cracks. Your agent builds it as a module on
@@ -14,21 +14,22 @@ records, rules and permissions are yours.
 ## What you get
 
 A working Governance, Risk, and Compliance module. The common setup includes
-Compliance frameworks, Policy library, Risk register, Control library,
-Evidence collection, Policy versions and approvals, Issue tracking, Policy
-acknowledgments, Vendor risk reviews, Audit management, Policies linked to
-controls, Risk treatment plans, Vendor compliance documents.
+Compliance frameworks, Control library, Risk register, Policy library,
+Compliance issue tracking, Evidence collection, Vendor risk reviews, Audits,
+Policy acknowledgments, Control testing, Risk treatment plans, Periodic risk
+assessments, Compliance incident log, IT asset inventory.
 
-Common setup entities: Framework, Requirement, Control, Control Requirement
-Mapping, Policy, Risk, Department, Risk Control Mapping, Evidence, Control
-Evidence Mapping, Policy Version, Issue, Policy Acknowledgment, Employee,
-Vendor Risk Assessment, Vendor, Audit, Policy Control Mapping, Risk
-Treatment Plan, Vendor Document.
+Common setup entities: Framework, Framework Requirement, Control, Control
+Requirement Mapping, Department, Risk, Risk Control Mapping, Policy,
+Compliance Issue, Evidence, Control Evidence Mapping, Vendor Risk
+Assessment, Vendor, Audit, Policy Acknowledgment, Employee, Control Test,
+Risk Treatment, Risk Assessment, Compliance Incident, IT Asset, Asset Risk
+Mapping.
 
-Also available in the questionnaire: Periodic risk assessments, Asset
-inventory, Automated control monitoring, Control testing, Compliance
-training records, Compliance gap assessments, Evidence requests, Incident
-log.
+Also available in the questionnaire: Policy versions and approvals, Policy
+exceptions, Compliance gap assessments, Vendor questionnaires, Corrective
+action plans, Evidence requests, User access reviews, Business continuity
+plans.
 
 We recommend a short questionnaire first, so the setup fits your
 company. Or your agent can implement the common setup. If a module
