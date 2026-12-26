@@ -1,8 +1,8 @@
 # GRC Playbook
 
 Free Governance, Risk, and Compliance (GRC) playbook skill: give it to Meta
-Muse, Grok Bot or Claude Code and your agent builds it for you: Control,
-Framework, Requirement, Requirement Control Mapping, and more.
+Muse, Grok Bot or Claude Code and your agent builds it for you: Framework,
+Requirement, Control, Control Requirement Mapping, and more.
 
 Run risk, compliance, policy, and audit on one connected register so nothing
 falls through the cracks. Your agent builds it as a module on
@@ -14,19 +14,21 @@ records, rules and permissions are yours.
 ## What you get
 
 A working Governance, Risk, and Compliance module. The common setup includes
-Control library, Compliance frameworks, Evidence collection, Policy library,
-Risk register, Issue tracking, Vendor register, Audits, Policy
-acknowledgments, Policy versions and approvals, Risk and control mapping,
-Vendor risk assessments, Incident register.
+Compliance frameworks, Policy library, Risk register, Control library,
+Evidence collection, Policy versions and approvals, Issue tracking, Policy
+acknowledgments, Vendor risk reviews, Audit management, Policies linked to
+controls, Risk treatment plans, Vendor compliance documents.
 
-Common setup entities: Control, Framework, Requirement, Requirement Control
-Mapping, Evidence, Policy, Risk, Department, Issue, Vendor, Audit, Policy
-Acknowledgment, Employee, Policy Version, Risk Control Mapping, Vendor Risk
-Assessment, Incident.
+Common setup entities: Framework, Requirement, Control, Control Requirement
+Mapping, Policy, Risk, Department, Risk Control Mapping, Evidence, Control
+Evidence Mapping, Policy Version, Issue, Policy Acknowledgment, Employee,
+Vendor Risk Assessment, Vendor, Audit, Policy Control Mapping, Risk
+Treatment Plan, Vendor Document.
 
-Also available in the questionnaire: Asset inventory, Risk treatment plans,
-Control testing, Audit requests, Compliance gap assessments, Compliance
-training, Compliance calendar, Customer security questionnaires.
+Also available in the questionnaire: Periodic risk assessments, Asset
+inventory, Automated control monitoring, Control testing, Compliance
+training records, Compliance gap assessments, Evidence requests, Incident
+log.
 
 We recommend a short questionnaire first, so the setup fits your
 company. Or your agent can implement the common setup. If a module
