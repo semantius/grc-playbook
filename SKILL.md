@@ -4,13 +4,12 @@ description: >-
   Build a free Governance, Risk, and Compliance (GRC) module on Semantius. Use
   for requests to build a GRC, risk register, compliance management, policy
   management or internal audit system, in any wording. Typical entities:
-  Framework, Framework Requirement, Control, Control Requirement Mapping,
-  Department, Risk, Risk Control Mapping, Policy, Compliance Issue, Evidence,
-  Control Evidence Mapping, Vendor Risk Assessment, Vendor, Audit, Policy
-  Acknowledgment, Employee, Control Test, Risk Treatment, Risk Assessment,
-  Compliance Incident, IT Asset, Asset Risk Mapping. Agent-first system of
-  record: entities, relationships, roles, permissions, rules and business
-  logic, from a data model driven by metadata.
+  Controls, Departments, Risks, Control Mappings, Frameworks, Requirements,
+  Policies, Evidence, Issues, Vendors, Vendor Assessments, Audits, Control
+  Tests, Policy Acknowledgments, Employees, Risk Assessments, Risk Treatment
+  Plans, Policy Versions, Incidents. Agent-first system of record: entities,
+  relationships, roles, permissions, rules and business logic, from a data
+  model driven by metadata.
 ---
 
 # GRC Playbook
@@ -30,74 +29,43 @@ against the user's instance.
 
 **Core:**
 
-- Compliance frameworks. Entities: Framework, Framework Requirement,
-  Control, Control Requirement Mapping.
-- Control library. Entities: Control, Department, Risk, Risk Control
-  Mapping. Enums: Control Category.
-- Risk register. Entities: Risk, Department. Enums: Risk Category.
-- Policy library. Entities: Policy. Enums: Policy Category.
-- Compliance issue tracking. Entities: Compliance Issue.
-- Evidence collection. Entities: Evidence, Control, Control Evidence
-  Mapping.
+- Control library. Entities: Controls, Departments. Enums: Control Category,
+  Control Frequency, Control Type.
+- Risk register. Entities: Risks, Departments. Enums: Impact Level,
+  Likelihood Level, Risk Category.
+- Compliance frameworks. Entities: Control Mappings, Frameworks,
+  Requirements, Controls.
+- Policies. Entities: Policies. Enums: Policy Category.
+- Evidence collection. Entities: Evidence, Controls.
+- Issues. Entities: Issues. Enums: Issue Severity, Issue Source.
 
 **Common:**
 
-- Vendor risk reviews. Entities: Vendor Risk Assessment, Vendor. Enums:
-  Vendor Category.
-- Audits. Entities: Audit, Compliance Issue.
-- Policy acknowledgments. Entities: Policy Acknowledgment, Employee, Policy.
-- Control testing. Entities: Control Test, Control.
-- Risk treatment plans. Entities: Risk Treatment, Risk.
-- Periodic risk assessments. Entities: Risk Assessment, Risk.
-- Compliance incident log. Entities: Compliance Incident. Enums: Compliance
-  Incident Category.
-- IT asset inventory. Entities: IT Asset, Asset Risk Mapping, Risk. Enums:
-  Asset Type.
+- Vendor assessments. Entities: Vendors, Vendor Assessments. Enums: Data
+  Classification, Vendor Category, Vendor Risk Tier.
+- Audits. Entities: Audits, Frameworks, Issues. Enums: Audit Type.
+- Control tests. Entities: Control Tests, Controls, Evidence.
+- Policy acknowledgments. Entities: Policy Acknowledgments, Employees,
+  Policies.
+- Risk assessments. Entities: Risk Assessments, Risks. Enums: Impact Level,
+  Likelihood Level.
+- Risk treatment plans. Entities: Risk Treatment Plans, Risks. Enums: Risk
+  Response.
+- Policy versions. Entities: Policy Versions, Policies.
+- Incidents. Entities: Incidents. Enums: Incident Type.
 
 **Also available:**
 
-- Policy versions and approvals. Entities: Policy Version, Policy.
-- Policy exceptions. Entities: Policy Exception, Policy.
-- Compliance gap assessments. Entities: Compliance Assessment, Requirement
-  Assessment, Framework, Framework Requirement.
-- Vendor questionnaires. Entities: Questionnaire Template, Vendor
-  Questionnaire, Questionnaire Question, Vendor, Vendor Questionnaire Answer.
-- Corrective action plans. Entities: Corrective Action, Compliance Issue.
-- Evidence requests. Entities: Evidence Request, Evidence.
-- User access reviews. Entities: Access Review, Access Review Item,
-  Employee, IT Asset.
-- Business continuity plans. Entities: Business Continuity Plan, Business
-  Process.
-
-**Automations and requirements (not part of the build):**
-
-What has to happen besides people entering records. An integration brings
-data from another system or sends it there. An automation repeats, or
-follows from a change in another record. A feature with either works without
-it, with records entered by hand. A requirement is a tool that Semantius
-does not have, and without it the feature does nothing. Set none of them up
-during the build. Step 5 writes them down for the user.
-
-- Compliance frameworks: integration, load the requirement texts of each
-  framework from its publisher.
-- Evidence collection: integration, bring evidence in from the cloud, HR
-  and identity systems where it is created.
-- Vendor risk reviews: integration, keep the vendor list in sync with the
-  purchasing or accounting system.
-- Policy acknowledgments: automation, when a policy version is published
-  or an employee joins, create the acknowledgments that are due.
-- Control testing: automation, create the next test of a control according
-  to its test frequency.
-- Periodic risk assessments: automation, when an assessment is completed,
-  update the current rating of the risk.
-- Compliance incident log: integration, bring in incidents from the
-  security or IT ticketing tool.
-- IT asset inventory: integration, keep in sync with the cloud, device
-  management or asset management tool.
-- Vendor questionnaires: integration, give vendors a form they can fill in
-  without an account and bring the answers back.
-- User access reviews: integration, bring in the accounts and their access
-  from each system under review.
+- Asset inventory. Entities: Assets. Enums: Asset Type, Data Classification.
+- Risk and control mapping. Entities: Risk Controls, Controls, Risks.
+- Corrective actions. Entities: Corrective Actions, Issues.
+- Compliance assessments. Entities: Compliance Assessments, Requirement
+  Results, Frameworks, Requirements.
+- Access reviews. Entities: Access Review Items, Access Reviews, Assets,
+  Employees.
+- Policy exceptions. Entities: Policy Exceptions, Controls, Policies.
+- Vendor questionnaires. Entities: Questionnaire Questions, Questionnaire
+  Templates, Vendor Answers, Vendor Questionnaires, Vendor Contacts, Vendors.
 
 **On request:**
 
@@ -106,69 +74,61 @@ the user that they exist. Show the whole list when the user wants to see it.
 When the user asks for one, in the initial request or later, build it with
 these entities as the starting point. Reuse the ones the module already has.
 
-- Automated control monitoring. Entities: Control, Monitoring Check,
-  Monitoring Check Result.
-- Auditor request lists. Entities: Audit, Audit Request, Evidence.
-- Vendor compliance documents. Entities: Vendor, Vendor Document.
-- Customer security questionnaires. Entities: Approved Answer, Customer,
-  Customer Security Questionnaire, Customer Security Questionnaire Answer.
-- Compliance training records. Entities: Employee, Training Completion,
-  Training Course.
-- AI system inventory. Entities: AI System, AI System Assessment.
-- Compliance calendar. Entities: Compliance Duty, Compliance Task.
-- Policies linked to controls. Entities: Control, Policy, Policy Control
-  Mapping.
-- Compliance certifications. Entities: Compliance Certification,
-  Framework.
-- Business impact analysis. Entities: Business Impact Analysis, Business
-  Process, Department.
-- Regulatory change tracking. Entities: Framework Requirement, Regulatory
-  Change.
-- Continuity exercises. Entities: Business Continuity Plan, Continuity
-  Exercise.
-- Regulatory filings. Entities: Regulator, Regulatory Filing.
-- Regulatory obligations register. Entities: Regulator, Regulatory
-  Obligation.
-- Audit procedures and workpapers. Entities: Audit, Audit Procedure.
-- Conflict of interest disclosures. Entities: Conflict of Interest
-  Disclosure, Employee.
-- Risk acceptance approvals. Entities: Risk, Risk Acceptance.
-- Trust center. Entities: Document Access Request, Trust Center Document.
-- Control self-assessments. Entities: Control, Control Self-Assessment.
-- Annual audit planning. Entities: Audit, Audit Plan, Auditable Entity,
-  Department.
-- Breach notifications. Entities: Breach Notification, Compliance
-  Incident.
-- Key risk indicators. Entities: Key Risk Indicator, Key Risk Indicator
-  Reading, Risk.
-- Separate compliance scopes. Entities: Compliance Scope, Compliance Scope
-  Control, Control.
-- Separate risk registers. Entities: Risk Register.
-- Ethics and compliance cases. Entities: Compliance Case.
-- Governance committees. Entities: Committee, Committee Decision,
-  Committee Meeting, Committee Member.
-- Risk appetite statements. Entities: Risk Appetite Statement.
-- Risk library. Entities: Risk Template.
-- Governance roles and responsibilities. Entities: Employee, Governance
-  Role, Governance Role Assignment.
-- Policy approvals by several people. Entities: Policy, Policy Approval,
-  Policy Version.
-- Reusable control test plans. Entities: Control, Control Test, Control
-  Test Plan.
-- Business objectives linked to risks. Entities: Business Objective,
-  Objective Risk Mapping, Risk.
-- Customer security commitments. Entities: Customer, Customer Contract,
-  Customer Security Commitment.
-- Audit program templates. Entities: Audit, Audit Procedure, Audit Program
-  Template, Audit Template Step.
-- Regulatory exams and inquiries. Entities: Regulator, Regulatory Inquiry.
-- Loss event tracking. Entities: Loss Event, Risk.
-- Fourth-party tracking. Entities: Fourth Party, Vendor.
-- Loss scenario analysis. Entities: Loss Scenario.
-- Vendor engagements. Entities: Vendor, Vendor Engagement.
-- Compliance investigations. Entities: Compliance Case, Compliance
-  Investigation.
-- Vendor contacts. Entities: Vendor, Vendor Contact.
+- Evidence requests. Entities: Controls, Evidence, Evidence Requests.
+- Vendor documents. Entities: Vendor Documents, Vendors.
+- AI systems. Entities: AI Systems.
+- Audit requests. Entities: Audit Requests, Audits, Evidence.
+- Customer security questionnaires. Entities: Approved Answers, Customer
+  Questionnaires, Customer Questions, Customers.
+- Evidence shared by several controls. Entities: Control Evidence Links,
+  Controls, Evidence.
+- Business continuity plans. Entities: Business Continuity Plans, Business
+  Processes.
+- Business processes. Entities: Business Processes, Departments.
+- Audit plans. Entities: Audit Plans, Auditable Areas, Audits.
+- Compliance training. Entities: Employees, Training Completions, Training
+  Courses.
+- Control attestations. Entities: Control Attestations, Controls.
+- Regulatory filings. Entities: Regulatory Filings.
+- Test procedures. Entities: Control Tests, Controls, Test Procedures.
+- Document access requests. Entities: Customers, Document Access Requests.
+- Business impact analysis. Entities: Business Impact Analyses, Business
+  Processes.
+- Continuity exercises. Entities: Business Continuity Plans, Continuity
+  Exercises.
+- Risk acceptances. Entities: Risk Acceptances, Risks.
+- Audit workpapers. Entities: Audit Procedures, Audits, Workpapers.
+- Governance committees. Entities: Committee Decisions, Committee
+  Meetings, Committee Members, Committees.
+- Key risk indicators. Entities: Indicator Readings, Key Risk Indicators,
+  Risks.
+- Multiple risk registers. Entities: Risk Registers, Risks.
+- Regulatory changes. Entities: Frameworks, Regulatory Changes,
+  Requirements.
+- Conflict of interest disclosures. Entities: Disclosures, Employees.
+- Business objectives. Entities: Objective Risks, Objectives, Risks.
+- Control scopes. Entities: Control Implementations, Controls, Scopes.
+- Incident notifications. Entities: Incident Notifications, Incidents.
+- Risk appetite statements. Entities: Risk Appetite Statements.
+- Compliance scopes. Entities: Frameworks, Scopes.
+- Investigation cases. Entities: Investigation Cases.
+- Risk templates. Entities: Risk Templates.
+- Control certifications. Entities: Control Certifications, Controls.
+- Licenses and permits. Entities: Licenses.
+- Sample testing. Entities: Control Tests, Test Samples.
+- Vendor review criteria. Entities: Vendor Assessments, Vendor Criteria
+  Ratings, Vendor Review Criteria, Vendors.
+- Loss events. Entities: Loss Events, Risks.
+- Fourth parties. Entities: Fourth Parties, Vendors.
+- Vendor engagements. Entities: Vendor Assessments, Vendor Engagements,
+  Vendors.
+- Audit staffing. Entities: Audit Assignments, Audits.
+- Risk quantification. Entities: Risk Quantifications, Risks.
+- AI reviews. Entities: AI Reviews, AI Systems.
+- Filing requirements. Entities: Filing Requirements, Regulatory Filings.
+- Process dependencies. Entities: Assets, Business Processes, Process
+  Dependencies.
+- Trust center documents. Entities: Trust Center Documents.
 
 **Related domains:**
 
@@ -177,24 +137,92 @@ with the entities it shares with this playbook. A shared entity may already
 exist on the instance, also under another name: look for it first and link
 to it.
 
-- IT Service Management (Department, Employee, IT Asset, Vendor)
-- Security Operations (IT Asset)
-- Privacy Management
-- Human Resources (Department, Employee, Training Course)
-- Learning Management (Employee, Training Course)
-- Procurement and Contract Management (Department, Vendor, Vendor Contact)
-- Board Management
-- Ethics Hotline and Investigations
-- Sustainability Reporting
-- Workplace Safety (Employee)
+- Privacy management
+- Security operations (Assets)
+- Learning management (Employees)
+- Procurement and contract management (Departments, Vendor Contacts,
+  Vendors)
+- Ethics hotline and investigations
+- Board management
+- Human resources (Departments, Employees)
+- Sustainability reporting
+- Business continuity management
+- Identity and access management
+- Environment, health and safety
 
 Similar products: Drata, Hyperproof, LogicGate Risk Cloud, Optro, Vanta,
 TeamMate Risk & Compliance, OneTrust, Onspring.
 
 **Notes (modeling facts the build applies):**
 
-- Compliance Incident records whether it is material and the date of that
-  decision (SEC incident disclosure).
+- A duty from a law or contract is a Requirement of the Framework that
+  stands for that law or contract, with its own owner.
+- The agency behind a law is the issuing body of its Framework.
+- Incident records the date it was judged material (SEC incident
+  disclosure).
+- Incident records the dates the affected people and the authorities were
+  notified (breach notification laws).
+- Compliance Assessment records the date of the yearly affirmation (CMMC
+  defense contractor rule).
+
+**Implementation notes (not part of the build):**
+
+What systems of this kind can do with these entities beyond keeping their
+records, such as exchanging data with another system, the most used first.
+The module works without it, with records entered by hand. A note belongs to
+all the entities it names: when one of them is not built, because the user
+left out its feature or the entity, the note is dropped too. Set none of it
+up during the build, and do not ask about it. Step 5 writes it down for the
+user.
+
+- Framework content updates (Control Mappings, Frameworks, Requirements):
+  Load the requirements of standards and laws from a maintained content
+  library and update them when a new version appears.
+- Employee sync (Employees): Bring in current employees and their
+  departures from the HR or identity system.
+- Automatic evidence collection (Controls, Evidence): Collect proof on a
+  schedule from connected cloud, identity, code and HR systems.
+- Automated control monitoring (Control Tests, Controls): Run tests
+  against connected systems on a schedule and record whether a control
+  passes.
+- Account import for access reviews (Access Review Items, Assets): Fetch
+  the current user accounts and roles from connected systems when an access
+  review starts.
+- Draft questionnaire answers with AI (Approved Answers, Customer
+  Questions): Read a customer's questionnaire and draft answers from
+  approved answers and policies.
+- Ticket sync (Corrective Actions, Issues): Create and update tickets in a
+  system such as Jira for issues and corrective actions, and bring the
+  status back.
+- Anonymous hotline intake (Investigation Cases): Take reports by web page
+  or phone from people who stay anonymous and let the investigator reply to
+  them.
+- Vendor questionnaire portal (Vendor Answers, Vendor Documents, Vendor
+  Questionnaires): Let a vendor without an account answer a questionnaire
+  and upload documents on a secure page.
+- Vendor discovery (Vendors): Find vendors in use from sign-in and
+  spending data and propose them for the vendor list.
+- AI review of evidence (Controls, Evidence): Compare a piece of evidence
+  with what the control requires and suggest whether it is enough.
+- Asset import (Assets): Bring systems, devices and cloud resources in
+  from the tools that manage them.
+- Public trust page (Controls, Frameworks, Policies): Publish
+  certifications, policies and control status on a web page for customers.
+- Risk content library (Risks): Load typical risks supplied with the
+  product, so that the team picks from them.
+- Training completion import (Employees, Evidence): Bring in completed
+  security and compliance training from the training provider as evidence.
+- Vendor report analysis (Vendor Assessments, Vendor Documents): Read
+  vendor reports and answers with AI and point out gaps for the reviewer.
+- Regulatory news feed (Regulatory Changes): Bring in new and changed
+  rules from a regulatory content provider.
+- Vendor security ratings (Vendors): Bring in outside security ratings of
+  vendors from a rating service.
+- Vendor document collection (Vendors): Fetch a vendor's audit reports and
+  certificates from its public trust center.
+- Loss simulation (Risk Quantifications): Calculate the range of possible
+  losses from the estimates of a risk scenario by running it thousands of
+  times.
 
 Requirements, checked first in step 1. Nothing is built before
 they are met. Anything missing is offered together, not one
@@ -268,20 +296,18 @@ up front.
    Then ask upfront: "We recommend a short questionnaire first, so the setup
    fits your company. Or we can implement the common setup now." In the same
    message, tell the user what else is possible: "On request we can also add
-   Automated control monitoring, Auditor request lists, Vendor compliance
-   documents, Customer security questionnaires, Compliance training records
-   and 36 more. Just ask if you want to see the full list." This is
-   information, not a question.
+   Evidence requests, Vendor documents, AI systems, Audit requests, Customer
+   security questionnaires and 38 more. Just ask if you want to see the full
+   list." This is information, not a question.
 
    If the user chooses the common setup, or gives no preference, include the
-   core features and the common features (Vendor risk reviews, Audits,
-   Policy acknowledgments, Control testing, Risk treatment plans, Periodic
-   risk assessments, Compliance incident log, IT asset inventory), and apply
-   any feature choices already named in the request. Also available features
-   (Policy versions and approvals, Policy exceptions, Compliance gap
-   assessments, Vendor questionnaires, Corrective action plans, Evidence
-   requests, User access reviews, Business continuity plans) are included
-   only when the request or questionnaire chooses them.
+   core features and the common features (Vendor assessments, Audits,
+   Control tests, Policy acknowledgments, Risk assessments, Risk treatment
+   plans, Policy versions, Incidents), and apply any feature choices already
+   named in the request. Also available features (Asset inventory, Risk and
+   control mapping, Corrective actions, Compliance assessments, Access
+   reviews, Policy exceptions, Vendor questionnaires) are included only when
+   the request or questionnaire chooses them.
 
    If the user chooses the questionnaire, ask which features to include, in
    two messages. The core features are always included and are not listed.
@@ -317,16 +343,17 @@ up front.
    them, paraphrase them, or partially restate them. Never skip
    the verification run that produces them.
 
-   Before that response, write `grc-automations-requirements.md` for the
-   included features listed under "Automations and requirements", in the
+   Before that response, write `grc-automations-requirements.md` with the
+   implementation notes whose entities are all in the module now, in the
    folder you work in, or hand it to the user as a file when there is none.
-   For each one: the kind, what has to happen, which entities it writes to,
-   how the work is done by hand until then, and what is to be decided (the
-   tool, the connection, how often). Set nothing up and ask nothing. When no
-   included feature is listed there, write no file.
+   Leave out every note with an entity that was not built. For each one:
+   what has to happen, the entities it works with, how the work is done by
+   hand until then, and what is to be decided (the tool, the connection, how
+   often). Set nothing up and ask nothing. When no note is left, write no
+   file.
 
    After the counts, tell the user in one sentence where the file is and
-   that the module works without the integrations and automations.
+   that the module works without it.
 
    The user can have any of them set up later, in a separate session, or
    connect it with a tool such as Zapier. When you are asked to, pick the
