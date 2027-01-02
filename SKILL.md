@@ -1,9 +1,9 @@
 ---
 name: grc-playbook
 description: >-
-  Build a free Governance, Risk, and Compliance (GRC) module on Semantius. Use
-  for requests to build a GRC, risk register, compliance management, policy
-  management or internal audit system, in any wording. Typical entities:
+  Build a free Governance, Risk, and Compliance (GRC) module on Semantius.
+  Also use for requests to build risk register, compliance management, policy
+  management or internal audit systems, in any wording. Typical entities:
   Controls, Departments, Risks, Control Mappings, Frameworks, Requirements,
   Policies, Evidence, Issues, Vendors, Vendor Assessments, Audits, Control
   Tests, Policy Acknowledgments, Employees, Risk Assessments, Risk Treatment
@@ -29,42 +29,68 @@ against the user's instance.
 
 **Core:**
 
-- Control library. Entities: Controls, Departments. Enums: Control Category,
-  Control Frequency, Control Type.
-- Risk register. Entities: Risks, Departments. Enums: Impact Level,
-  Likelihood Level, Risk Category.
-- Compliance frameworks. Entities: Control Mappings, Frameworks,
-  Requirements, Controls.
-- Policies. Entities: Policies. Enums: Policy Category.
-- Evidence collection. Entities: Evidence, Controls.
-- Issues. Entities: Issues. Enums: Issue Severity, Issue Source.
+- Control library. Describe each control once, with an owner, a department,
+  a category and how often it runs. Entities: Controls, Departments. Enums:
+  Control Category, Control Frequency, Control Type.
+- Risk register. Record the risks of the organization with a category, an
+  owner, a rating and a status. Entities: Risks, Departments. Enums: Impact
+  Level, Likelihood Level, Risk Category.
+- Compliance frameworks. Keep the laws, standards and contracts to follow
+  with their requirements, and show which control meets which requirement and
+  how fully. Entities: Control Mappings, Frameworks, Requirements, Controls.
+- Policies. Keep every policy with owner, category, status and next review
+  date. Entities: Policies. Enums: Policy Category.
+- Evidence collection. Keep the proof that a control runs, with its date,
+  period covered and expiration. Entities: Evidence, Controls.
+- Issues. Record every gap, audit finding and control failure in one list
+  with a source, severity, owner and due date, and follow it until it is
+  closed. Entities: Issues. Enums: Issue Severity, Issue Source.
 
 **Common:**
 
-- Vendor assessments. Entities: Vendors, Vendor Assessments. Enums: Data
-  Classification, Vendor Category, Vendor Risk Tier.
-- Audits. Entities: Audits, Frameworks, Issues. Enums: Audit Type.
-- Control tests. Entities: Control Tests, Controls, Evidence.
-- Policy acknowledgments. Entities: Policy Acknowledgments, Employees,
-  Policies.
-- Risk assessments. Entities: Risk Assessments, Risks. Enums: Impact Level,
-  Likelihood Level.
-- Risk treatment plans. Entities: Risk Treatment Plans, Risks. Enums: Risk
-  Response.
-- Policy versions. Entities: Policy Versions, Policies.
-- Incidents. Entities: Incidents. Enums: Incident Type.
+- Vendor assessments. Keep the vendors that carry risk, review each one
+  before use and again on a schedule, and record the rating and decision.
+  Entities: Vendors, Vendor Assessments. Enums: Data Classification, Vendor
+  Category, Vendor Risk Tier.
+- Audits. Record each internal and external audit with its scope, period,
+  auditor, result and findings. Entities: Audits, Frameworks, Issues. Enums:
+  Audit Type.
+- Control tests. Test whether a control is well designed and works, and keep
+  the result. Entities: Control Tests, Controls, Evidence.
+- Policy acknowledgments. Record which employee read and accepted which
+  policy and when. Entities: Policy Acknowledgments, Employees, Policies.
+- Risk assessments. Rate the same risk again on each review date and keep
+  the earlier ratings next to the latest. Entities: Risk Assessments, Risks.
+  Enums: Impact Level, Likelihood Level.
+- Risk treatment plans. Plan how a risk is reduced, accepted, transferred or
+  avoided, with approval, cost and due date. Entities: Risk Treatment Plans,
+  Risks. Enums: Risk Response.
+- Policy versions. Keep each version of a policy with its changes, approver
+  and effective date. Entities: Policy Versions, Policies.
+- Incidents. Record security, privacy and compliance incidents with
+  severity, impact, cause and what was learned. Entities: Incidents. Enums:
+  Incident Type.
 
 **Also available:**
 
-- Asset inventory. Entities: Assets. Enums: Asset Type, Data Classification.
-- Risk and control mapping. Entities: Risk Controls, Controls, Risks.
-- Corrective actions. Entities: Corrective Actions, Issues.
-- Compliance assessments. Entities: Compliance Assessments, Requirement
-  Results, Frameworks, Requirements.
-- Access reviews. Entities: Access Review Items, Access Reviews, Assets,
-  Employees.
-- Policy exceptions. Entities: Policy Exceptions, Controls, Policies.
-- Vendor questionnaires. Entities: Questionnaire Questions, Questionnaire
+- Asset inventory. Keep the systems, data stores and devices that risks and
+  controls apply to, with owner and sensitivity. Entities: Assets. Enums:
+  Asset Type, Data Classification.
+- Risk and control mapping. Link each risk to the controls that reduce it
+  and rate how much each control helps. Entities: Risk Controls, Controls,
+  Risks.
+- Corrective actions. Split the fix of an issue into actions with their own
+  owner, due date and check. Entities: Corrective Actions, Issues.
+- Compliance assessments. Check the organization against every requirement
+  of a framework at a date and keep the result per requirement. Entities:
+  Compliance Assessments, Requirement Results, Frameworks, Requirements.
+- Access reviews. Check on a schedule who has access to a system and record
+  keep or remove for each person. Entities: Access Review Items, Access
+  Reviews, Assets, Employees.
+- Policy exceptions. Request, approve and end a time-limited exception to a
+  policy or a control. Entities: Policy Exceptions, Controls, Policies.
+- Vendor questionnaires. Send vendors a standard set of questions and keep
+  and judge their answers. Entities: Questionnaire Questions, Questionnaire
   Templates, Vendor Answers, Vendor Questionnaires, Vendor Contacts, Vendors.
 
 **On request:**
@@ -311,15 +337,15 @@ up front.
 
    If the user chooses the questionnaire, ask which features to include, in
    two messages. The core features are always included and are not listed.
-   List the common features with the entities each holds, say "We recommend
-   including all of these" and ask whether the user wants them all. The
-   reply is "all", "none" or the features the user wants. After the answer,
-   list the also available features the same way, without a recommendation,
-   and ask "Do you want any of these too?" The reply is "none", "all" or the
-   features the user wants. With one feature in a list, ask in the singular.
-   An included feature brings all its entities and enums. A feature that is
-   not included brings none of them. An entity that an included feature also
-   has is still built.
+   List the common features, each with what it does and the entities it
+   holds, say "We recommend including all of these" and ask whether the user
+   wants them all. The reply is "all", "none" or the features the user
+   wants. After the answer, list the also available features the same way,
+   without a recommendation, and ask "Do you want any of these too?" The
+   reply is "none", "all" or the features the user wants. With one feature
+   in a list, ask in the singular. An included feature brings all its
+   entities and enums. A feature that is not included brings none of them.
+   An entity that an included feature also has is still built.
 
    After the questionnaire or the common setup, do not ask a second scope
    question.
